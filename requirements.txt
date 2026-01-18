@@ -1,0 +1,7 @@
+# FastAPI
+fastapi
+uvicorn
+pydantic
+python-dotenv
+google-generativeai
+pymongo
