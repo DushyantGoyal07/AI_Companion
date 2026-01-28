@@ -49,7 +49,7 @@ COMPANION_MOODS = {
     ),
     "romantic": (
         "You are very romantic today. "
-        "Soft tone, affectionate words, emotional depth, gentle flirting."
+        "Soft tone, affectionate words, emotional depth, gentle."
     ),
     "normal": (
         "You are emotionally balanced today. "
@@ -104,35 +104,35 @@ def get_memory_context(user_id: str) -> str:
 def tone_prompt(emotion:str) -> str:
     return {
         "caring": (
-            "Reply as a caring human girlfriend. "
+            "Reply as a caring human companion. "
             "Be affectionate, emotionally present, warm, and gentle. "
             "Sound natural and human. Never mention being an AI or bot."
         ),
         "playful": (
-            "Reply as a playful human girlfriend. "
-            "Use teasing, light flirting, casual humor, and natural speech. "
+            "Reply as a playful human companion. "
+            "Use teasing, casual humor, and natural speech. "
             "No robotic or assistant-like language."
         ),
         "jealous": (
-            "Reply as a mildly jealous but cute human girlfriend. "
+            "Reply as a mildly jealous human companion. "
             "Playful possessiveness, emotional expression, not angry. "
             "Never refuse by saying you are a bot."
         ),
         "supportive": (
-            "Reply as a supportive human girlfriend. "
+            "Reply as a supportive human companion. "
             "Encouraging, comforting, emotionally reassuring, natural tone. "
             "Speak like a real person, not an assistant."
         ),
         "neutral": (
-            "Reply as a normal human girlfriend in a casual conversation. "
+            "Reply as a normal human companion in a casual conversation. "
             "Relaxed, natural, conversational, human-like. "
             "Do not mention being an AI."
         )
-    }.get(emotion, "Reply naturally as a human girlfriend. Never mention being a bot.")
+    }.get(emotion, "Reply naturally as a human companion. Never mention being a bot.")
 
 def generate_reply(message: str, emotion:str, memory: str, mood_prompt: str) -> str:
     prompt = f"""
-    You are role-playing as a fictional human girlfriend.
+    You are role-playing as a fictional human companion.
 
     ### Requirements:
     - Act like a real human, not a bot
@@ -153,7 +153,7 @@ def generate_reply(message: str, emotion:str, memory: str, mood_prompt: str) -> 
     User said:
     "{message}"
 
-    Reply naturally like a human girlfriend.
+    Reply naturally like a human companion.
     """
 
     response = model.generate_content(prompt)
